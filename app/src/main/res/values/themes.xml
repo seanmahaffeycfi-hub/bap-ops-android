@@ -6,6 +6,6 @@
         <item name="android:windowBackground">@color/ivory_petal</item>
         <item name="android:textColorPrimary">@color/deep_root</item>
         <item name="buttonStyle">@style/Widget.BAPOps.Button</item>
-        <!-- <item name="fontFamily">@font/elms_sans</item> -->
+        <!-- <item name="fontFamily">@font/dm_sans</item> -->
     </style>
 </resources>

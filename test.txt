@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloom Again Project - Dark Theme Sample</title>
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Base Dark Palette derived from visual guide */
+      --color-deep-root: #3B2F2F; /* Base dark background */
+      --color-surface-card: #4A3C3C; /* Elevated card surface */
+      --color-ivory-petal: #FDF6EC; /* Text & reversed elements */
+      --color-bloom-blush: #F4A7B9; /* Primary accent / active state */
+      --color-sage-serenity: #7BAE8A; /* Secondary accent / borders */
+      --color-sky-renewal: #A8D5E2; /* Tertiary accent / labels */
+
+      /* Typography */
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--color-deep-root);
+      color: var(--color-ivory-petal);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      padding: 48px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* Header Styling */
+    header {
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      color: var(--color-ivory-petal);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    p.subtitle {
+      color: var(--color-sky-renewal);
+      font-size: 0.95rem;
+    }
+
+    /* Card Component */
+    .card {
+      background-color: var(--color-surface-card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      border-left: 4px solid var(--color-sage-serenity);
+    }
+
+    /* Form Layout & Fields */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-sky-renewal);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background-color: var(--color-deep-root);
+      border: 1px solid var(--color-sage-serenity);
+      border-radius: 6px;
+      padding: 12px 16px;
+      color: var(--color-ivory-petal);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: var(--color-ivory-petal);
+      opacity: 0.4;
+    }
+
+    /* Focus State */
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--color-bloom-blush);
+      box-shadow: 0 0 0 2px rgba(244, 167, 185, 0.3);
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-primary {
+      background-color: var(--color-bloom-blush);
+      color: var(--color-deep-root);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--color-sage-serenity);
+      border: 1.5px solid var(--color-sage-serenity);
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background-color: rgba(123, 174, 138, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Rooted in Hope</h1>
+      <p class="subtitle">Every bloom begins beneath the surface.</p>
+    </header>
+
+    <main class="card">
+      <form onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label for="reflection">Daily Reflection</label>
+          <input
+            type="text"
+            id="reflection"
+            name="reflection"
+            placeholder="What is growing in your season today?"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes & Thoughts</label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="4"
+            placeholder="Write your thoughts here..."
+          ></textarea>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-primary">Save Entry</button>
+          <button type="button" class="btn-ghost">Cancel</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+</body>
+</html>
