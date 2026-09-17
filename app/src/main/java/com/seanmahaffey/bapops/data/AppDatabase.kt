@@ -10,18 +10,16 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
     entities = [
         Expense::class,
         Donation::class,
-        VaseReceived::class,
-        VaseReturned::class,
+        VaseActivity::class,
         MileageEntry::class
     ],
-    version = 1,
+    version = 3,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun expenseDao(): ExpenseDao
     abstract fun donationDao(): DonationDao
-    abstract fun vaseReceivedDao(): VaseReceivedDao
-    abstract fun vaseReturnedDao(): VaseReturnedDao
+    abstract fun vaseActivityDao(): VaseActivityDao
     abstract fun mileageDao(): MileageDao
 
     companion object {
@@ -35,6 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "bapops.db"
                 )
                     .setDriver(AndroidSQLiteDriver())
+                    .fallbackToDestructiveMigration()
                     .build()
                     .also { INSTANCE = it }
             }

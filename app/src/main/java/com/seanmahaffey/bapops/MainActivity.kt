@@ -27,11 +27,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<android.widget.Button>(R.id.addDonationButton).setOnClickListener {
             startActivity(Intent(this, DonationEntryActivity::class.java))
         }
-        findViewById<android.widget.Button>(R.id.addVaseReceivedButton).setOnClickListener {
-            startActivity(Intent(this, VaseReceivedEntryActivity::class.java))
-        }
-        findViewById<android.widget.Button>(R.id.addVaseReturnedButton).setOnClickListener {
-            startActivity(Intent(this, VaseReturnedEntryActivity::class.java))
+        findViewById<android.widget.Button>(R.id.addVaseActivityButton).setOnClickListener {
+            startActivity(Intent(this, VaseActivityListActivity::class.java))
         }
         findViewById<android.widget.Button>(R.id.addMileageButton).setOnClickListener {
             startActivity(Intent(this, MileageEntryActivity::class.java))

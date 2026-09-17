@@ -26,28 +26,17 @@
         android:layout_marginTop="16dp"
         android:text="Add Donation"
         app:layout_constraintTop_toBottomOf="@+id/addExpenseButton"
-        app:layout_constraintBottom_toTopOf="@+id/addVaseReceivedButton"
+        app:layout_constraintBottom_toTopOf="@+id/addVaseActivityButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
-        android:id="@+id/addVaseReceivedButton"
+        android:id="@+id/addVaseActivityButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Add Vases Received"
+        android:text="Vase Activity"
         app:layout_constraintTop_toBottomOf="@+id/addDonationButton"
-        app:layout_constraintBottom_toTopOf="@+id/addVaseReturnedButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <Button
-        android:id="@+id/addVaseReturnedButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Add Vases Returned"
-        app:layout_constraintTop_toBottomOf="@+id/addVaseReceivedButton"
         app:layout_constraintBottom_toTopOf="@+id/addMileageButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -58,7 +47,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="Add Mileage Entry"
-        app:layout_constraintTop_toBottomOf="@+id/addVaseReturnedButton"
+        app:layout_constraintTop_toBottomOf="@+id/addVaseActivityButton"
         app:layout_constraintBottom_toTopOf="@+id/syncNowButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

@@ -2,7 +2,9 @@ package com.seanmahaffey.bapops
 
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.PATCH
 import retrofit2.http.POST
+import retrofit2.http.Path
 
 interface ApiService {
     @POST("api/expenses/")
@@ -11,11 +13,11 @@ interface ApiService {
     @POST("api/donations/")
     suspend fun postDonation(@Body donation: DonationApiPayload): Response<DonationApiPayload>
 
-    @POST("api/vases-received/")
-    suspend fun postVaseReceived(@Body vaseReceived: VaseReceivedApiPayload): Response<VaseReceivedApiPayload>
+    @POST("api/vase-activity/")
+    suspend fun postVaseActivity(@Body vaseActivity: VaseActivityApiPayload): Response<VaseActivityApiResponse>
 
-    @POST("api/vases-returned/")
-    suspend fun postVaseReturned(@Body vaseReturned: VaseReturnedApiPayload): Response<VaseReturnedApiPayload>
+    @PATCH("api/vase-activity/{id}/")
+    suspend fun patchVaseActivity(@Path("id") id: Long, @Body vaseActivity: VaseActivityApiPayload): Response<VaseActivityApiResponse>
 
     @POST("api/mileage/")
     suspend fun postMileageEntry(@Body entry: MileageEntryApiPayload): Response<MileageEntryApiPayload>

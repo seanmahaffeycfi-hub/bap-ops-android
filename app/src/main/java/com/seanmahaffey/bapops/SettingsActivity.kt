@@ -23,6 +23,17 @@ class SettingsActivity : AppCompatActivity() {
         wifiSsidInput.setText(settings.targetWifiSsid)
         authTokenInput.setText(settings.authToken)
 
+        // Opened via the "bapops://setup?url=...&ssid=..." QR code from the
+        // Django Network Setup page — pre-fill but don't auto-save, so a
+        // stale/old QR can't silently overwrite settings without review.
+        intent?.data?.let { uri ->
+            if (uri.scheme == "bapops" && uri.host == "setup") {
+                uri.getQueryParameter("url")?.let { serverUrlInput.setText(it) }
+                uri.getQueryParameter("ssid")?.let { wifiSsidInput.setText(it) }
+                Toast.makeText(this, "Pre-filled from QR — review and Save", Toast.LENGTH_LONG).show()
+            }
+        }
+
         saveButton.setOnClickListener {
             var url = serverUrlInput.text.toString().trim()
             if (url.isNotEmpty() && !url.endsWith("/")) {

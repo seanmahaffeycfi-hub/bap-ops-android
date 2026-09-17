@@ -93,10 +93,10 @@ class SyncManager(private val context: Context) {
         return SyncResult.Success(successCount)
     }
 
-    suspend fun syncVasesReceived(): SyncResult {
+    suspend fun syncVaseActivity(): SyncResult {
         checkPreconditions()?.let { return it }
 
-        val dao = AppDatabase.getInstance(context).vaseReceivedDao()
+        val dao = AppDatabase.getInstance(context).vaseActivityDao()
         val unsynced = dao.getUnsynced()
         if (unsynced.isEmpty()) return SyncResult.Success(0)
 
@@ -105,54 +105,32 @@ class SyncManager(private val context: Context) {
 
         for (vase in unsynced) {
             try {
-                val payload = VaseReceivedApiPayload(
-                    date_received = isoDateFormat.format(Date(vase.dateReceived)),
-                    quantity = vase.quantity,
+                val payload = VaseActivityApiPayload(
+                    date = isoDateFormat.format(Date(vase.date)),
+                    location = vase.location,
                     poc_name = vase.pocName,
-                    poc_facility_name = vase.pocFacilityName,
                     poc_phone = vase.pocPhone,
                     poc_email = vase.pocEmail,
-                    recipient = vase.recipient
+                    address = vase.address,
+                    delivered = vase.delivered,
+                    returned = vase.returned,
+                    notes = vase.notes
                 )
-                val response = api.postVaseReceived(payload)
-                if (response.isSuccessful) {
-                    dao.markSynced(vase.id)
-                    successCount++
+                // A row already synced once (remoteId set) means this is an
+                // edit — e.g. more vases returned weeks after delivery — so
+                // PATCH the existing remote row instead of POSTing a duplicate.
+                val response = if (vase.remoteId != null) {
+                    api.patchVaseActivity(vase.remoteId, payload)
                 } else {
-                    val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                    return SyncResult.NetworkError("Vase received rejected (${response.code()}): $errorBody")
+                    api.postVaseActivity(payload)
                 }
-            } catch (e: Exception) {
-                return SyncResult.NetworkError(e.message ?: "Unknown error")
-            }
-        }
-        return SyncResult.Success(successCount)
-    }
-
-    suspend fun syncVasesReturned(): SyncResult {
-        checkPreconditions()?.let { return it }
-
-        val dao = AppDatabase.getInstance(context).vaseReturnedDao()
-        val unsynced = dao.getUnsynced()
-        if (unsynced.isEmpty()) return SyncResult.Success(0)
-
-        val api = RetrofitClient.create(settings.serverBaseUrl, settings.authToken)
-        var successCount = 0
-
-        for (vase in unsynced) {
-            try {
-                val payload = VaseReturnedApiPayload(
-                    date_returned = isoDateFormat.format(Date(vase.dateReturned)),
-                    quantity = vase.quantity,
-                    returned_from = vase.returnedFrom
-                )
-                val response = api.postVaseReturned(payload)
                 if (response.isSuccessful) {
-                    dao.markSynced(vase.id)
+                    val remoteId = response.body()?.id ?: vase.remoteId
+                    dao.markSynced(vase.id, remoteId)
                     successCount++
                 } else {
                     val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                    return SyncResult.NetworkError("Vase returned rejected (${response.code()}): $errorBody")
+                    return SyncResult.NetworkError("Vase activity rejected (${response.code()}): $errorBody")
                 }
             } catch (e: Exception) {
                 return SyncResult.NetworkError(e.message ?: "Unknown error")
@@ -205,8 +183,7 @@ class SyncManager(private val context: Context) {
         for (result in listOf(
             syncExpenses(),
             syncDonations(),
-            syncVasesReceived(),
-            syncVasesReturned(),
+            syncVaseActivity(),
             syncMileage()
         )) {
             when (result) {
