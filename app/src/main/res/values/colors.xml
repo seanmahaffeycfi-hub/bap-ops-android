@@ -6,4 +6,6 @@
     <color name="deep_root">#3B2F2F</color>
     <color name="sky_renewal">#A8D5E2</color>
     <color name="sunrise_gold">#F2C06E</color>
+    <!-- Text/icons on Bloom Blush tiles: dark brown in both themes. -->
+    <color name="tile_ink">#3B2F2F</color>
 </resources>

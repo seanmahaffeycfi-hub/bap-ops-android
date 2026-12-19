@@ -1,77 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- Home: "Trip Logging" header with the app icon, then square tiles down the middle.
+     The Upload tile only shows while trips are waiting to upload. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <Button
-        android:id="@+id/addExpenseButton"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Add Expense"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/addDonationButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintVertical_chainStyle="packed" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="8dp">
 
-    <Button
-        android:id="@+id/addDonationButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Add Donation"
-        app:layout_constraintTop_toBottomOf="@+id/addExpenseButton"
-        app:layout_constraintBottom_toTopOf="@+id/addVaseActivityButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="start"
+            android:lineSpacingMultiplier="0.9"
+            android:text="Trip\nLogging"
+            android:textColor="@color/deep_root"
+            android:textSize="44sp"
+            android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/addVaseActivityButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Vase Activity"
-        app:layout_constraintTop_toBottomOf="@+id/addDonationButton"
-        app:layout_constraintBottom_toTopOf="@+id/addMileageButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <ImageView
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_launcher_foreground" />
+    </LinearLayout>
 
-    <Button
-        android:id="@+id/addMileageButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Trips"
-        app:layout_constraintTop_toBottomOf="@+id/addVaseActivityButton"
-        app:layout_constraintBottom_toTopOf="@+id/syncNowButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-    <Button
-        android:id="@+id/syncNowButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Sync Now"
-        app:layout_constraintTop_toBottomOf="@+id/addMileageButton"
-        app:layout_constraintBottom_toTopOf="@+id/settingsButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
 
-    <Button
-        android:id="@+id/settingsButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Settings"
-        app:layout_constraintTop_toBottomOf="@+id/syncNowButton"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <TextView
+                android:id="@+id/addMileageButton"
+                style="@style/HomeTile"
+                android:drawableTop="@drawable/ic_tile_trips"
+                android:text="Trips" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <TextView
+                android:id="@+id/syncNowButton"
+                style="@style/HomeTile"
+                android:drawableTop="@drawable/ic_tile_upload"
+                android:text="Upload now"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/settingsButton"
+                style="@style/HomeTile"
+                android:drawableTop="@drawable/ic_tile_settings"
+                android:text="Settings" />
+
+            <!-- Other modules, hidden while Features.NON_DRIVING_ENABLED is false. -->
+            <LinearLayout
+                android:id="@+id/otherModulesGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/addExpenseButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Add Expense" />
+
+                <Button
+                    android:id="@+id/addDonationButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Add Donation" />
+
+                <Button
+                    android:id="@+id/addVaseActivityButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Vase Activity" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -18,6 +18,7 @@ Done:
 
 Open:
 - [x] App font is League Spartan (same as the CFE apps), bundled as static .ttf weights in `res/font/` (OFL license in `LICENSE-LeagueSpartan-OFL.txt`). The old downloadable Cormorant Garamond / DM Sans fonts crashed on inflate (`bad base-64` in `font_certs.xml`) and were removed.
+- [x] Home: "Trip Logging" header + square tiles; Upload tile only appears while trips are waiting (replaces always-on Sync Now in driving-only mode).
 - [ ] **Investigate: upload on Save Trip (requested 2026-12-19).** Finding so far: Save/edit/delete already enqueue `TripUploadWorker` immediately (network-required, unique work, APPEND_OR_REPLACE); a Sheet round trip is ~2 s (ping) to a few s (upsert). The perceived lag is WorkManager scheduling (it can defer non-expedited work, esp. under battery saver / Samsung app sleeping). Options: mark the request `setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)`, and/or attempt the upload directly from `MileageViewModel.save()` with the worker as the offline fallback; show an "Uploaded ✓" / "Saved — will upload when online" toast. Estimated ~30 min incl. testing.
 
 ## Four-hat integration (planned — not started)

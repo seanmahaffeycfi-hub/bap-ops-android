@@ -2,12 +2,17 @@ package com.seanmahaffey.bapops
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.seanmahaffey.bapops.data.AppDatabase
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -21,40 +26,52 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        if (!Features.NON_DRIVING_ENABLED) {
-            for (id in listOf(R.id.addExpenseButton, R.id.addDonationButton, R.id.addVaseActivityButton)) {
-                findViewById<android.view.View>(id).visibility = android.view.View.GONE
+        val uploadTile = findViewById<TextView>(R.id.syncNowButton)
+
+        if (Features.NON_DRIVING_ENABLED) {
+            // The other modules still sync by hand, so Upload stays visible.
+            findViewById<View>(R.id.otherModulesGroup).visibility = View.VISIBLE
+            uploadTile.visibility = View.VISIBLE
+            uploadTile.text = "Sync now"
+        } else {
+            // Trips upload on their own; the tile only appears while some are waiting.
+            val dao = AppDatabase.getInstance(this).mileageDao()
+            lifecycleScope.launch {
+                repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    dao.countUnsynced().collect { waiting ->
+                        uploadTile.visibility = if (waiting > 0) View.VISIBLE else View.GONE
+                        uploadTile.text = "Upload now\n($waiting waiting)"
+                    }
+                }
             }
         }
 
-        findViewById<android.widget.Button>(R.id.addExpenseButton).setOnClickListener {
+        findViewById<View>(R.id.addExpenseButton).setOnClickListener {
             startActivity(Intent(this, ExpenseEntryActivity::class.java))
         }
-        findViewById<android.widget.Button>(R.id.addDonationButton).setOnClickListener {
+        findViewById<View>(R.id.addDonationButton).setOnClickListener {
             startActivity(Intent(this, DonationEntryActivity::class.java))
         }
-        findViewById<android.widget.Button>(R.id.addVaseActivityButton).setOnClickListener {
+        findViewById<View>(R.id.addVaseActivityButton).setOnClickListener {
             startActivity(Intent(this, VaseActivityListActivity::class.java))
         }
-        findViewById<android.widget.Button>(R.id.addMileageButton).setOnClickListener {
+        findViewById<View>(R.id.addMileageButton).setOnClickListener {
             startActivity(Intent(this, TripListActivity::class.java))
         }
-        findViewById<android.widget.Button>(R.id.settingsButton).setOnClickListener {
+        findViewById<View>(R.id.settingsButton).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-        findViewById<android.widget.Button>(R.id.syncNowButton).setOnClickListener {
-            syncNow()
-        }
+        uploadTile.setOnClickListener { syncNow() }
     }
 
     private fun syncNow() {
         lifecycleScope.launch {
             val result = SyncManager(this@MainActivity).syncAll()
             val message = when (result) {
-                is SyncResult.Success -> "Synced ${result.count} record(s)"
+                is SyncResult.Success -> "Uploaded ${result.count} change(s)"
                 is SyncResult.NotOnTargetNetwork -> "Not on the target network. Detected: \"${result.detectedSsid}\""
                 is SyncResult.MissingSettings -> "Finish setup in Settings first"
-                is SyncResult.NetworkError -> "Sync failed: ${result.message}"
+                is SyncResult.NetworkError -> "Upload failed: ${result.message}"
             }
             Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
         }
