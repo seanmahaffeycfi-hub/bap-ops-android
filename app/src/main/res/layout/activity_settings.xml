@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Same key as the Sheet's SECRET script property"
-            android:inputType="textPassword" />
+            android:inputType="textVisiblePassword|textNoSuggestions" />
 
         <Button
             android:id="@+id/testSheetButton"
