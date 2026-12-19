@@ -62,4 +62,14 @@
         <item name="android:focusable">true</item>
         <item name="android:textAllCaps">false</item>
     </style>
+
+    <!-- Big TBAP / HTS-Work choice buttons on Start Trip (selection tint set in code). -->
+    <style name="TripTypeButton" parent="Widget.BAPOps.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">80dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
 </resources>

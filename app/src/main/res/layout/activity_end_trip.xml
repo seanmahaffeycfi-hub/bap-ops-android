@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- End Trip: confirm the start, then ending odometer + auto-captured (editable) end location. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="End Trip"
+            android:textColor="@color/deep_root"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView style="@style/TripSection" android:text="Start of this trip" />
+
+        <TextView
+            android:id="@+id/startSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.15"
+            android:textColor="@color/deep_root"
+            android:textSize="17sp" />
+
+        <CheckBox
+            android:id="@+id/startConfirmCheck"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Starting info is correct"
+            android:textSize="17sp" />
+
+        <Button
+            android:id="@+id/editStartButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/sky_renewal"
+            android:text="Edit start" />
+
+        <TextView style="@style/TripSection" android:text="Ending odometer" />
+
+        <EditText
+            android:id="@+id/endOdometerInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Read it off the dash"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:textSize="26sp" />
+
+        <TextView style="@style/TripSection" android:text="Ending location" />
+
+        <TextView
+            android:id="@+id/endLocationStatus"
+            style="@style/TripStatus"
+            android:text="Getting location…" />
+
+        <EditText
+            android:id="@+id/endAddressInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="End address"
+            android:importantForAutofill="no"
+            android:inputType="textPostalAddress|textMultiLine" />
+
+        <Button
+            android:id="@+id/recaptureEndButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:backgroundTint="@color/sky_renewal"
+            android:text="Recapture location" />
+
+        <TextView
+            android:id="@+id/milesLabel"
+            style="@style/TripSection"
+            android:text="Miles: —" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/cancelButton"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/sky_renewal"
+                android:text="Not yet" />
+
+            <Button
+                android:id="@+id/saveButton"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="Save"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/discardButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/sunrise_gold"
+            android:text="Discard this trip" />
+    </LinearLayout>
+</ScrollView>

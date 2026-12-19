@@ -14,7 +14,7 @@
             android:id="@+id/titleLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="New Trip"
+            android:text="Add Past Trip"
             android:textStyle="bold"
             android:textColor="@color/deep_root"
             android:textSize="26sp" />

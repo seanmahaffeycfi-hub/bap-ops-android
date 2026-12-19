@@ -62,6 +62,25 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
         uploadTile.setOnClickListener { syncNow() }
+        findViewById<View>(R.id.tripTile).setOnClickListener {
+            val target = if (ActiveTripStore.get(this) == null) StartTripActivity::class.java else EndTripActivity::class.java
+            startActivity(Intent(this, target))
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Start Trip becomes End Trip while one is in progress.
+        val tile = findViewById<TextView>(R.id.tripTile)
+        val active = ActiveTripStore.get(this)
+        if (active == null) {
+            tile.text = "Start Trip"
+            tile.setCompoundDrawablesRelativeWithIntrinsicBounds(0, R.drawable.ic_tile_start, 0, 0)
+        } else {
+            val started = java.text.SimpleDateFormat("h:mm a", java.util.Locale.US).format(java.util.Date(active.startedAt))
+            tile.text = "End Trip\nsince $started"
+            tile.setCompoundDrawablesRelativeWithIntrinsicBounds(0, R.drawable.ic_tile_end, 0, 0)
+        }
     }
 
     private fun syncNow() {

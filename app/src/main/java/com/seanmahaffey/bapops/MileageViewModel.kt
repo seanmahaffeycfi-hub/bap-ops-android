@@ -32,6 +32,25 @@ class MileageViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    /**
+     * Saves a finished trip and uploads it right away. If the Sheet can't be
+     * reached it stays queued and the background upload takes over.
+     */
+    fun saveAndUpload(entry: MileageEntry, onDone: (message: String) -> Unit) {
+        viewModelScope.launch {
+            dao.insert(entry)
+            val message = when (val result = SyncManager(getApplication()).syncTrips()) {
+                is SyncResult.Success -> "Trip saved and uploaded to the Sheet ✓"
+                is SyncResult.MissingSettings -> "Trip saved. Finish the Sheet setup in Settings to upload it."
+                is SyncResult.NetworkError, is SyncResult.NotOnTargetNetwork -> {
+                    TripUploadWorker.enqueue(getApplication())
+                    "Trip saved. No connection to the Sheet - it will upload automatically."
+                }
+            }
+            onDone(message)
+        }
+    }
+
     fun delete(entry: MileageEntry, onDeleted: () -> Unit) {
         viewModelScope.launch {
             dao.update(entry.copy(isDeleted = true, isSynced = false, updatedAt = System.currentTimeMillis()))

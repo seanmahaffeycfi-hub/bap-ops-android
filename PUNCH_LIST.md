@@ -19,7 +19,7 @@ Done:
 Open:
 - [x] App font is League Spartan (same as the CFE apps), bundled as static .ttf weights in `res/font/` (OFL license in `LICENSE-LeagueSpartan-OFL.txt`). The old downloadable Cormorant Garamond / DM Sans fonts crashed on inflate (`bad base-64` in `font_certs.xml`) and were removed.
 - [x] Home: "Trip Logging" header + square tiles; Upload tile only appears while trips are waiting (replaces always-on Sync Now in driving-only mode).
-- [ ] **Investigate: upload on Save Trip (requested 2026-12-19).** Finding so far: Save/edit/delete already enqueue `TripUploadWorker` immediately (network-required, unique work, APPEND_OR_REPLACE); a Sheet round trip is ~2 s (ping) to a few s (upsert). The perceived lag is WorkManager scheduling (it can defer non-expedited work, esp. under battery saver / Samsung app sleeping). Options: mark the request `setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)`, and/or attempt the upload directly from `MileageViewModel.save()` with the worker as the offline fallback; show an "Uploaded ✓" / "Saved — will upload when online" toast. Estimated ~30 min incl. testing.
+- [x] Live trip flow (2026-12-19): **Start Trip** (big TBAP / HTS-Work buttons, odometer, auto-captured editable start location) saves the start on the phone (`ActiveTripStore`, survives app close/restart); home tile becomes **End Trip**. End Trip shows the start with a required "Starting info is correct" check + Edit start, auto-captures the end location, then a summary popup; Save uploads to the Sheet immediately (falls back to the background upload when offline). Trip ID time = Start Trip time. Discard option for a mistaken start. Trips list keeps **Add past trip** for forgotten trips.
 
 ## Four-hat integration (planned — not started)
 

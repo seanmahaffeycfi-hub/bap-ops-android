@@ -55,6 +55,16 @@
             android:exported="false" />
 
         <activity
+            android:name=".StartTripActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".EndTripActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".MileageEntryActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

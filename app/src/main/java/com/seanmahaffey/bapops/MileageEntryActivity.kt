@@ -122,9 +122,6 @@ class MileageEntryActivity : AppCompatActivity() {
         findViewById<View>(R.id.deleteButton).visibility = View.VISIBLE
     }
 
-    private fun formatOdometer(value: Double): String =
-        if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
-
     private fun updateMiles() {
         val start = startOdometer.text.toString().toDoubleOrNull()
         val end = endOdometer.text.toString().toDoubleOrNull()

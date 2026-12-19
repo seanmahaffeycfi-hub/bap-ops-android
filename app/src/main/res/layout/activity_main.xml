@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Home: "Trip Logging" header with the app icon, then square tiles down the middle.
-     The Upload tile only shows while trips are waiting to upload. -->
+     Start Trip turns into End Trip while a trip is in progress. The Upload tile only shows while trips are waiting to upload. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -48,6 +48,12 @@
             android:gravity="center"
             android:orientation="vertical"
             android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/tripTile"
+                style="@style/HomeTile"
+                android:drawableTop="@drawable/ic_tile_start"
+                android:text="Start Trip" />
 
             <TextView
                 android:id="@+id/addMileageButton"
