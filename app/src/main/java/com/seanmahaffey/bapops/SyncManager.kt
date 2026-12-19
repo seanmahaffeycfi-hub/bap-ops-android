@@ -139,58 +139,44 @@ class SyncManager(private val context: Context) {
         return SyncResult.Success(successCount)
     }
 
-    suspend fun syncMileage(): SyncResult {
-        checkPreconditions()?.let { return it }
+    /** Trips go to the Google Sheet over any internet connection (no Wi-Fi gate). */
+    suspend fun syncTrips(): SyncResult {
+        val url = settings.sheetUrl
+        val secret = settings.sheetSecret
+        if (url.isBlank() || secret.isBlank()) return SyncResult.MissingSettings
 
         val dao = AppDatabase.getInstance(context).mileageDao()
-        val unsynced = dao.getUnsynced()
-        if (unsynced.isEmpty()) return SyncResult.Success(0)
-
-        val api = RetrofitClient.create(settings.serverBaseUrl, settings.authToken)
-        var successCount = 0
-
-        for (entry in unsynced) {
+        val pending = dao.getUnsynced()
+        var count = 0
+        for (trip in pending) {
             try {
-                val payload = MileageEntryApiPayload(
-                    date = isoDateFormat.format(Date(entry.date)),
-                    start_mileage = String.format(Locale.US, "%.1f", entry.startMileage),
-                    end_mileage = String.format(Locale.US, "%.1f", entry.endMileage),
-                    record_type = entry.recordType.name,
-                    start_lat = entry.startLat,
-                    start_lng = entry.startLng,
-                    end_lat = entry.endLat,
-                    end_lng = entry.endLng
-                )
-                val response = api.postMileageEntry(payload)
-                if (response.isSuccessful) {
-                    dao.markSynced(entry.id)
-                    successCount++
+                val reply = if (trip.isDeleted) {
+                    TripSheetClient.delete(url, secret, trip)
                 } else {
-                    val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                    return SyncResult.NetworkError("Mileage entry rejected (${response.code()}): $errorBody")
+                    TripSheetClient.upsert(url, secret, trip)
                 }
+                if (!reply.ok) return SyncResult.NetworkError("The Sheet refused a trip: ${reply.error ?: "unknown error"}")
+                if (trip.isDeleted) dao.purgeDeleted(trip.id) else dao.markSyncedIfUnchanged(trip.id, trip.updatedAt)
+                count++
             } catch (e: Exception) {
-                return SyncResult.NetworkError(e.message ?: "Unknown error")
+                return SyncResult.NetworkError(e.message ?: "Couldn't reach the Sheet")
             }
         }
-        return SyncResult.Success(successCount)
+        return SyncResult.Success(count)
     }
 
     suspend fun syncAll(): SyncResult {
-        checkPreconditions()?.let { return it }
+        // Driving-only mode: just the trip log (see Features).
+        if (!Features.NON_DRIVING_ENABLED) return syncTrips()
 
+        checkPreconditions()?.let { return it }
         var totalCount = 0
-        for (result in listOf(
-            syncExpenses(),
-            syncDonations(),
-            syncVaseActivity(),
-            syncMileage()
-        )) {
-            when (result) {
+        val steps: List<suspend () -> SyncResult> =
+            listOf(::syncExpenses, ::syncDonations, ::syncVaseActivity, ::syncTrips)
+        for (step in steps) {
+            when (val result = step()) {
                 is SyncResult.Success -> totalCount += result.count
-                is SyncResult.NetworkError -> return result
-                is SyncResult.NotOnTargetNetwork -> return result
-                is SyncResult.MissingSettings -> return result
+                else -> return result
             }
         }
         return SyncResult.Success(totalCount)

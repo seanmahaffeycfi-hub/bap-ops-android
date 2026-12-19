@@ -6,6 +6,16 @@ class SettingsManager(context: Context) {
 
     private val prefs = context.getSharedPreferences("bapops_settings", Context.MODE_PRIVATE)
 
+    // --- Trip log Google Sheet (Apps Script web app) ---
+    var sheetUrl: String
+        get() = prefs.getString("sheet_url", "") ?: ""
+        set(value) = prefs.edit().putString("sheet_url", value).apply()
+
+    var sheetSecret: String
+        get() = prefs.getString("sheet_secret", "") ?: ""
+        set(value) = prefs.edit().putString("sheet_secret", value).apply()
+
+    // --- bap-ops-django (hidden modules; see Features) ---
     var serverBaseUrl: String
         get() = prefs.getString("server_base_url", "") ?: ""
         set(value) = prefs.edit().putString("server_base_url", value).apply()

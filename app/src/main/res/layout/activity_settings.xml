@@ -1,13 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textStyle="bold"
+            android:textColor="@color/deep_root"
+            android:textSize="26sp" />
+
+        <TextView style="@style/TripSection" android:text="Trip Log Sheet" />
+
+        <TextView style="@style/TripLabel" android:text="Web app URL" />
+
+        <EditText
+            android:id="@+id/sheetUrlInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="https://script.google.com/macros/s/.../exec"
+            android:inputType="textUri" />
+
+        <TextView style="@style/TripLabel" android:text="Secret key" />
+
+        <EditText
+            android:id="@+id/sheetSecretInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Same key as the Sheet's SECRET script property"
+            android:inputType="textPassword" />
+
+        <Button
+            android:id="@+id/testSheetButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/sky_renewal"
+            android:text="Test Connection" />
+
+        <TextView
+            android:id="@+id/sheetTestLabel"
+            style="@style/TripStatus"
+            android:text="" />
+
+        <LinearLayout
+            android:id="@+id/djangoSettingsGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <TextView style="@style/TripSection" android:text="BAP Ops server" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -44,6 +94,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Token from Django drf_create_token" />
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/saveSettingsButton"

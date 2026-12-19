@@ -1,6 +1,6 @@
 # BAP Ops Android — Project Status / Handoff Notes
 
-Last updated: August 10, 2026
+Last updated: December 19, 2026
 
 This file exists so a future Claude session can pick up exactly where this one left off. Keep this file at the root of `bap-ops-android` and update it as work progresses. Companion files: `DJANGO_PROJECT_STATUS.md` in the `bap-ops-django` repo (backend status), and `PUNCH_LIST.md` in this repo (running list of small bugs/gaps across both repos — **note: this file needs to be recreated correctly, see below**).
 
@@ -8,7 +8,18 @@ This file exists so a future Claude session can pick up exactly where this one l
 
 `PUNCH_LIST.md` was accidentally pushed under the filename `PROJECT_STATUS.md` at some point tonight, overwriting this file's previous content. That punch-list content is real and valuable — it should be recreated as its own file named exactly `PUNCH_LIST.md`, separate from this one. Check whether `PUNCH_LIST.md` exists correctly in the repo; if not, the content needs to be split back out from git history or regenerated. This file (the one you're reading) has now been rewritten from scratch to be the actual comprehensive status file again.
 
-## ✅ CURRENT STATE: FULL SYSTEM WORKING END TO END
+## 🚗 CURRENT STATE (2026-12-19): DRIVING-ONLY MODE + GOOGLE SHEET TRIP LOG
+
+The app is temporarily cut back to **driving only** (`Features.NON_DRIVING_ENABLED = false` hides Expenses, Donations and Vase Activity from Home and Sync — code and local data untouched; flip to `true` to bring them back).
+
+- **Trips** (Home → Trips): list, add, edit, delete. Fields: date, start/end odometer (manual only), start/end GPS + address (Android Geocoder, editable/typeable), tag TBAP (`501`) or HTS/Work (`1099`) — required, no default. Personal trips are **not logged**: unlogged mileage is personal. Start odometer == last trip's end → warn and allow.
+- **Trip ID** = `MMDDYYHHMM` of first save + last 3 digits of start odometer (`MileageEntry.tripNumber`); shown with `E-`/`D-` when edited/deleted. The UUID `tripId` is the hidden sync key.
+- **Storage**: a Google Sheet on Sean's personal Google account, written by an Apps Script web app (`sheets/TripLog.gs`, shared secret in Script Properties `SECRET`; URL + secret entered in the app's Settings, never in the repo). Tabs: **All Entries** (append-only history; Status Original/Edited/Deleted + Status Date) and **Current Trips** (one row per trip; edits replace, deletes remove — totals come from here). The script finds columns by header name, so columns can be rearranged.
+- **Upload is automatic** (`TripUploadWorker`, WorkManager, any network, retries with backoff). The Django sync for mileage is retired.
+- Room schema v5 (migrations 3→4→5 keep existing rows). Font: **League Spartan**, bundled as static .ttf (the downloadable Cormorant Garamond / DM Sans fonts crashed on inflate and were removed).
+- Redeploying the script: Deploy → Manage deployments → ✏️ → New version (keeps the URL). A *new* deployment changes the URL.
+
+## (Earlier) FULL SYSTEM WORKING END TO END
 
 All four Android data-entry modules (Expenses, Donations, Vases Received/Returned, Mileage) are built and confirmed working on-device. The Django backend (separate repo) is fully built: models, admin, full web dashboard, and a complete DRF API. **Tonight's major milestone: Wi-Fi-gated sync between the two is now built and confirmed working end-to-end** — data entered on the phone successfully syncs to the Django backend over the local network. Visual branding (Bloom Again brand guide colors, League Spartan + Elms Sans font substitution, light and dark theme variants) has also been applied to the Android app.
 
@@ -22,7 +33,7 @@ A four-module system for tracking a 1099 business + the Bloom Again Project (BAP
 - OCR: on-device Google ML Kit, offline-capable.
 - **Backend runs on local SQLite**, not Supabase/Postgres — deliberate, since the whole system is designed to run on a private home-network machine, never exposed publicly. (See `DJANGO_PROJECT_STATUS.md` for full reasoning.)
 - **Sync is Wi-Fi-SSID-gated and fully user-configurable** — server URL, target Wi-Fi network name, and auth token are all set via an in-app Settings screen, no code changes or rebuilds needed to change any of them. This was an explicit requirement and is now built and working.
-- **Typography now matches the official Bloom Again brand guide.** Previously used League Spartan (headings/buttons) + Elms Sans (body) as a deliberate deviation; as of 2026-08-31 this was reversed — the app now uses **Cormorant Garamond** (headings) + **DM Sans** (body/buttons) per the brand guide, matching the visual sample in `test.txt`. The Django web dashboard still needs the equivalent font swap to stay in sync (tracked in `PUNCH_LIST.md`). All 6 brand colors are applied faithfully. Both light and dark theme variants exist (dark theme uses the brand guide's own "reversed" color pairing — Deep Root background / Ivory Petal text — not an invented palette).
+- **Typography (superseded 2026-12-19: app now uses bundled League Spartan everywhere).** Earlier note: Previously used League Spartan (headings/buttons) + Elms Sans (body) as a deliberate deviation; as of 2026-08-31 this was reversed — the app now uses **Cormorant Garamond** (headings) + **DM Sans** (body/buttons) per the brand guide, matching the visual sample in `test.txt`. The Django web dashboard still needs the equivalent font swap to stay in sync (tracked in `PUNCH_LIST.md`). All 6 brand colors are applied faithfully. Both light and dark theme variants exist (dark theme uses the brand guide's own "reversed" color pairing — Deep Root background / Ivory Petal text — not an invented palette).
 - User wants full copy-paste-ready code for entire files, not fragments (except genuine 1-2 line changes). Near-zero prior Android Studio experience — needs precise, literal UI navigation instructions, exact full file paths, screenshots confirmed at each step.
 - **Recurring gotcha:** content has repeatedly been pasted into the wrong file, or a file's real content accidentally overwritten by something else (this happened again tonight, to this very file). When behavior doesn't match expectations, asking for a file's exact current content directly is consistently the fastest diagnostic — don't assume the code is wrong before confirming what's actually saved.
 

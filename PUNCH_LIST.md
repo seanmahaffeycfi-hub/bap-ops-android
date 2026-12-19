@@ -4,7 +4,24 @@ Running list of known gaps, bugs, and small feature requests across both repos (
 
 Started: August 10, 2026
 
+## Driving-only mode + trip log (2026-12-19)
+
+The app is temporarily cut back to driving only: `Features.NON_DRIVING_ENABLED = false` hides Expenses, Donations and Vase Activity from the home screen and from Sync (code and local rows untouched; flip to `true` to restore).
+
+Done:
+- [x] Trips list (home → Trips → tap to edit/delete) replacing the single "Add Mileage Entry" screen.
+- [x] Trip fields: date, start/end odometer (manual only, never prefilled), start/end lat/lng + address (GPS → Android Geocoder, editable or typed). Tag is required, no default: TBAP (`501`) or HTS/Work (`1099`). **Personal trips are not logged** — unlogged mileage is personal.
+- [x] Start odometer == last trip's end odometer now warns and allows (was a hard block).
+- [x] Storage: Google Sheet via Apps Script web app (`sheets/TripLog.gs`), shared-secret auth, automatic background upload (WorkManager) on any connection. Two tabs: **All Entries** (append-only history: Original / Edited / Deleted rows, Status Date for edits and deletes) and **Current Trips** (one row per trip, edits replace it, deletes remove it — total from here). Columns found by header name, so they can be rearranged. Room v3 → v4 → v5 migrations keep existing rows and re-queue them.
+- [x] Trip ID = MMDDYYHHMM (first save, phone time) + last 3 digits of start odometer; shown as E-/D- when edited/deleted. Hidden Sync Key / Entry Key columns (UUID) are what rows match on.
+- [x] Cancel button + status-bar overlap fixed on the trip screens; sync toast wording and sync short-circuit bugs fixed.
+
+Open:
+- [x] App font is League Spartan (same as the CFE apps), bundled as static .ttf weights in `res/font/` (OFL license in `LICENSE-LeagueSpartan-OFL.txt`). The old downloadable Cormorant Garamond / DM Sans fonts crashed on inflate (`bad base-64` in `font_certs.xml`) and were removed.
+
 ## Four-hat integration (planned — not started)
+
+> 2026-12-19: for **mileage**, superseded by the driving log above — only 501/1099 are logged, no PERSONAL tag. Still applies to Expenses when that module returns.
 
 **Context:** the household runs four financially-separate "hats" that need clean, separable records — Personal, 1099 contractor (current), an LLC taxed as an S corp (planned conversion), and the BAP 501(c)(3) — several of which share one vehicle. Full reasoning for the decisions below was worked out in a Claude chat session (2026-09-01); this section is the actionable version for whoever picks it up next.
 

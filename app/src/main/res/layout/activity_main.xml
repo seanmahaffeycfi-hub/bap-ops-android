@@ -46,7 +46,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Add Mileage Entry"
+        android:text="Trips"
         app:layout_constraintTop_toBottomOf="@+id/addVaseActivityButton"
         app:layout_constraintBottom_toTopOf="@+id/syncNowButton"
         app:layout_constraintStart_toStartOf="parent"

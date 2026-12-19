@@ -21,6 +21,12 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        if (!Features.NON_DRIVING_ENABLED) {
+            for (id in listOf(R.id.addExpenseButton, R.id.addDonationButton, R.id.addVaseActivityButton)) {
+                findViewById<android.view.View>(id).visibility = android.view.View.GONE
+            }
+        }
+
         findViewById<android.widget.Button>(R.id.addExpenseButton).setOnClickListener {
             startActivity(Intent(this, ExpenseEntryActivity::class.java))
         }
@@ -31,7 +37,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, VaseActivityListActivity::class.java))
         }
         findViewById<android.widget.Button>(R.id.addMileageButton).setOnClickListener {
-            startActivity(Intent(this, MileageEntryActivity::class.java))
+            startActivity(Intent(this, TripListActivity::class.java))
         }
         findViewById<android.widget.Button>(R.id.settingsButton).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
@@ -45,9 +51,9 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val result = SyncManager(this@MainActivity).syncAll()
             val message = when (result) {
-                is SyncResult.Success -> "Synced ${result.count} expense(s)"
+                is SyncResult.Success -> "Synced ${result.count} record(s)"
                 is SyncResult.NotOnTargetNetwork -> "Not on the target network. Detected: \"${result.detectedSsid}\""
-                is SyncResult.MissingSettings -> "Set the server URL and auth token in Settings first"
+                is SyncResult.MissingSettings -> "Finish setup in Settings first"
                 is SyncResult.NetworkError -> "Sync failed: ${result.message}"
             }
             Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()

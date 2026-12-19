@@ -3,17 +3,44 @@
     <style name="Widget.BAPOps.Button" parent="Widget.AppCompat.Button">
         <item name="android:backgroundTint">@color/bloom_blush</item>
         <item name="android:textColor">@color/deep_root</item>
-        <!-- <item name="fontFamily">@font/dm_sans</item> -->
+        <item name="android:fontFamily">@font/league_spartan</item>
+        <item name="fontFamily">@font/league_spartan</item>
     </style>
 
     <style name="TextAppearance.BAPOps.Heading" parent="TextAppearance.AppCompat">
-        <item name="fontFamily">@font/cormorant_garamond</item>
+        <item name="fontFamily">@font/league_spartan</item>
         <item name="android:textColor">@color/deep_root</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="TextAppearance.BAPOps.Body" parent="TextAppearance.AppCompat">
-        <item name="fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/league_spartan</item>
         <item name="android:textColor">@color/deep_root</item>
+    </style>
+
+    <style name="TripLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textColor">@color/deep_root</item>
+        <item name="android:alpha">0.75</item>
+    </style>
+
+    <style name="TripSection">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:textColor">@color/deep_root</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TripStatus">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/deep_root</item>
+        <item name="android:alpha">0.7</item>
+        <item name="android:textStyle">italic</item>
     </style>
 </resources>
